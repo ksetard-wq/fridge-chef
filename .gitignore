@@ -5,3 +5,5 @@ cmake-build-*/
 *.o
 *.exe
 .DS_Store
+data/userdata.json
+data/userdata.json.tmp
