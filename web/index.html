@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что в холодильнике?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧊 Что в холодильнике?</h1>
+    <p>Введите продукты, которые у вас есть, и мы подберём, что приготовить.</p>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab active" data-tab="search">🔍 Подбор</button>
+    <button type="button" class="tab" data-tab="favorites">⭐ Избранное <span id="fav-count" class="count"></span></button>
+    <button type="button" class="tab" data-tab="shopping">🛒 Покупки <span id="shop-count" class="count"></span></button>
+  </nav>
+
+  <main>
+   <div id="tab-search">
+    <section class="panel">
+      <div class="add-row">
+        <input id="product-input" type="text" placeholder="Например: яйца, молоко, помидоры" autocomplete="off">
+        <button id="add-btn" type="button">Добавить</button>
+      </div>
+      <div id="chips" class="chips"></div>
+
+      <div class="filters">
+        <label>Режим подбора
+          <select id="strategy">
+            <option value="partial">Можно докупить пару продуктов</option>
+            <option value="exact">Только из того, что есть</option>
+            <option value="scored">Лучшие совпадения (по %)</option>
+          </select>
+        </label>
+        <label>Макс. недостающих
+          <input id="max-missing" type="number" min="0" max="10" value="2">
+        </label>
+        <label>Категория
+          <select id="category"><option value="">Любая</option></select>
+        </label>
+        <label>Готовка до (мин)
+          <input id="max-minutes" type="number" min="0" step="5" placeholder="любая">
+        </label>
+      </div>
+      <button id="search-btn" class="primary" type="button">Подобрать блюда</button>
+    </section>
+
+    <section>
+      <p id="status" class="status"></p>
+      <div id="results" class="cards"></div>
+    </section>
+   </div>
+
+   <div id="tab-favorites" class="hidden">
+    <p id="fav-status" class="status"></p>
+    <div id="fav-results" class="cards"></div>
+   </div>
+
+   <div id="tab-shopping" class="hidden">
+    <section class="panel">
+      <div class="add-row">
+        <input id="shop-input" type="text" placeholder="Добавить в список: молоко, хлеб" autocomplete="off">
+        <button id="shop-add" type="button">Добавить</button>
+      </div>
+      <ul id="shop-list" class="shop-list"></ul>
+      <p id="shop-empty" class="status">Список пока пуст. Добавьте продукты вручную или из карточки рецепта.</p>
+      <div class="shop-actions">
+        <button id="shop-copy" type="button">Скопировать</button>
+        <button id="shop-clear-bought" type="button">Убрать купленное</button>
+        <button id="shop-clear" type="button">Очистить всё</button>
+      </div>
+    </section>
+   </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-body">
+      <button id="modal-close" class="close" type="button">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="recipe-modal.js"></script>
+</body>
+</html>
